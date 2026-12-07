@@ -1,0 +1,54 @@
+/* CareBridge design tokens. Change colours here and the whole site follows. */
+:root {
+  --cb-teal: #3F8F86;        /* darker than #69B8B0 so white text is readable (contrast) */
+  --cb-teal-soft: #69B8B0;
+  --cb-blue: #77A9D4;
+  --cb-sage: #A8BE9B;
+  --cb-coral: #EFA181;
+  --cb-bg: #FAF8F3;
+  --cb-beige: #EDE3D5;
+  --cb-text: #333B40;
+  --cb-emergency: #C62828;   /* emergency only. Never use coral for this */
+  --cb-radius: 14px;
+  --cb-shadow: 0 2px 10px rgba(51, 59, 64, .08);
+
+  --bs-body-bg: var(--cb-bg);
+  --bs-body-color: var(--cb-text);
+  --bs-body-font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --bs-body-font-size: 1.05rem;
+  --bs-body-line-height: 1.6;
+  --bs-link-color: #2f7168;
+}
+h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--cb-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.skip-link { position: absolute; left: -999px; background: var(--cb-text); color: #fff; padding: .5rem 1rem; z-index: 2000; }
+.skip-link:focus { left: .5rem; top: .5rem; }
+
+.btn-cb { background: var(--cb-teal); color: #fff; border: 0; border-radius: 999px; padding: .6rem 1.4rem; font-weight: 700; }
+.btn-cb:hover { background: #2f7168; color: #fff; }
+.btn-emergency { background: var(--cb-emergency); color: #fff; border: 0; border-radius: 999px; font-weight: 700; padding: .45rem 1.1rem; }
+.btn-emergency:hover { background: #9f1f1f; color: #fff; }
+
+.cb-nav { background: #fff; border-bottom: 1px solid var(--cb-beige); }
+.cb-nav .nav-link { color: var(--cb-text); font-weight: 700; }
+.cb-nav .nav-link.active { color: #2f7168; text-decoration: underline; text-underline-offset: 6px; }
+.cb-brand { font-family: "Fraunces", serif; font-weight: 700; color: #2f7168; font-size: 1.5rem; }
+
+.cb-card { position: relative; background: #fff; border-radius: var(--cb-radius); box-shadow: var(--cb-shadow); padding: 1.4rem; height: 100%; border-top: 5px solid var(--cb-teal-soft); }
+.cb-card.blue { border-top-color: var(--cb-blue); }
+.cb-card.sage { border-top-color: var(--cb-sage); }
+.cb-card.coral { border-top-color: var(--cb-coral); }
+
+.cb-hero { background: linear-gradient(180deg, var(--cb-beige), var(--cb-bg)); padding: 4.5rem 0 3.5rem; }
+.cb-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; }
+.cb-emergency-box { background: #fff; border: 3px solid var(--cb-emergency); border-radius: var(--cb-radius); padding: 1.5rem; }
+.cb-footer { background: var(--cb-text); color: #e7e9ea; }
+.cb-footer a { color: #fff; }
+
+@media print {
+  header, footer, .no-print, .skip-link, [aria-label="CareBridge Assistant"] { display: none !important; }
+  body { background: #fff; }
+}
