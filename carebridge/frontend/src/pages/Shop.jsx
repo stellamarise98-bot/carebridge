@@ -51,10 +51,29 @@ export default function Shop() {
         {products?.map((p) => (
           <div className="col-sm-6 col-lg-4" key={p.slug}>
             <div className="cb-card">
-              {p.image
-                ? <img src={p.image} alt={p.name} className="img-fluid rounded mb-3" />
-                : <div className="rounded mb-3 d-flex align-items-center justify-content-center"
-                       style={{ height: 160, background: "var(--cb-beige)" }}>No image</div>}
+              
+{p.image
+  ? <img
+      src={p.image}
+      alt={p.name}
+      className="img-fluid rounded mb-3"
+      style={{
+        width: "100%",
+        height: "220px",
+        objectFit: "contain",
+        backgroundColor: "#fff"
+      }}
+    />
+  : <div
+      className="rounded mb-3 d-flex align-items-center justify-content-center"
+      style={{
+        height: "220px",
+        background: "var(--cb-beige)"
+      }}
+    >
+      No image
+    </div>}
+
               <small className="text-muted">{p.category}</small>
               <h2 className="h5">{p.name}</h2>
               <p className="fw-bold mb-1">KES {p.price_kes.toLocaleString()}</p>

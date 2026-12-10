@@ -1,6 +1,6 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .services import search
+from .services import search, is_browse_request, catalog
 
 # Rule-based check. Do NOT rely only on an AI model for this.
 EMERGENCY_PHRASES = [
@@ -16,18 +16,24 @@ def chat(request):
     if not question:
         return Response({"error": "Please type a question."}, status=400)
 
+    if is_browse_request(question):
+        return Response({"emergency": False, "results": [], "catalog": catalog()})
+
     emergency = any(p in question.lower() for p in EMERGENCY_PHRASES)
-    results = search(question)
+    matches = search(question)
     if emergency:
-        results = results[:1]
+        # In an emergency show the single best first-aid guide only.
+        matches = [m for m in matches if m[0]["kind"] == "first-aid"][:1]
 
-    guides = [{
-        "title": g.title,
-        "slug": g.slug,
-        "overview": g.overview,
-        "steps": [s.text for s in g.steps.all()],
-        "reviewed_by": g.reviewed_by,
+    results = [{
+        "kind": d["kind"],
+        "label": d["label"],
+        "title": d["title"],
+        "link": d["link"],
+        "summary": d["summary"],
+        "steps": d["steps"][:6],
+        "reviewed_by": d["reviewed_by"],
         "score": round(score, 2),
-    } for g, score in results]
+    } for d, score in matches]
 
-    return Response({"emergency": emergency, "guides": guides})
+    return Response({"emergency": emergency, "results": results})

@@ -28,3 +28,29 @@ export const getShopCategories = () => get("/shop/categories/");
 export const getProducts = (q = "") => get(`/shop/products/${q}`);
 export const getProduct = (slug) => get(`/shop/products/${slug}/`);
 
+export const getArticles = (section, search = "") =>
+  get(`/articles/?section=${encodeURIComponent(section)}&search=${encodeURIComponent(search)}`);
+export const getArticle = (slug) => get(`/articles/${slug}/`);
+export const getImmunisationSchedule = () => get("/immunisation-schedule/");
+
+export const getSigns = (q = "") => get(`/signconnect/signs/${q}`);
+export const getTutorials = () => get("/signconnect/tutorials/");
+
+export async function sendContact(payload) {
+  const res = await fetch(`${API}/contact/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (res.status === 429) throw new Error("You have sent several messages recently. Please try again later.");
+  if (!res.ok) {
+    let msg = "Please check the form and try again.";
+    try {
+      const data = await res.json();
+      const first = Object.values(data)[0];
+      if (first) msg = Array.isArray(first) ? first[0] : String(first);
+    } catch { /* keep default message */ }
+    throw new Error(msg);
+  }
+  return res.json();
+}

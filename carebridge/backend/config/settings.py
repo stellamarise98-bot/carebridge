@@ -17,6 +17,9 @@ INSTALLED_APPS = [
     "knowledge_base",
     "preparedness",
     "store",
+    "contact",
+    "care_content",
+    "signconnect",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",

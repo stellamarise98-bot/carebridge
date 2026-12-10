@@ -9,6 +9,11 @@ urlpatterns = [
     path("api/", include("emergency_directory.urls")),
     path("api/", include("preparedness.urls")),
     path("api/", include("store.urls")),
+    path("api/", include("contact.urls")),
+    path("api/", include("care_content.urls")),
+    path("api/", include("signconnect.urls")),
+    path("api/", include("knowledge_base.urls")),
+
 ]
 
 if settings.DEBUG:

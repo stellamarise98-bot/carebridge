@@ -1,0 +1,49 @@
+/* Product and card images: same shape, no stretching */
+.cb-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.cb-hero-img { max-width: 100%; height: auto; border-radius: 24px; }
+.cb-table th { background: var(--cb-beige); }
+.cb-table td, .cb-table th { vertical-align: middle; }
+@media print { .cb-card img { break-inside: avoid; } }
+
+.cb-topbar { background: var(--cb-beige); padding: .3rem 0; }
+
+/* Chat launcher: warm coral so it stands out from the teal site. Emergency red stays reserved for emergencies. */
+.cb-chat-launcher {
+  position: relative; background: var(--cb-coral); color: var(--cb-text); border: 0;
+  border-radius: 999px; padding: .9rem 1.5rem; font-weight: 700; font-size: 1.1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.cb-chat-launcher:hover { background: #e68f6b; }
+.cb-chat-launcher::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 999px;
+  border: 3px solid var(--cb-coral); animation: cb-pulse 2.2s ease-out infinite; pointer-events: none;
+}
+@keyframes cb-pulse { 0% { transform: scale(.95); opacity: .8; } 100% { transform: scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cb-chat-launcher::after { animation: none; display: none; } }
+
+.cb-chat-bubble {
+  position: relative; background: #fff; color: var(--cb-text); border-radius: 14px;
+  padding: .6rem 2rem .6rem .9rem; margin-bottom: .6rem; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+.cb-bubble-close { position: absolute; right: 6px; top: 2px; border: 0; background: transparent; font-size: 1.3rem; line-height: 1; }
+
+.cb-chat-panel { width: 380px; max-width: 94vw; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); overflow: hidden; }
+.cb-chat-head { background: var(--cb-teal); color: #fff; padding: .8rem 1rem; }
+.cb-chip { border: 2px solid var(--cb-teal); background: #fff; color: var(--cb-text); border-radius: 999px; padding: .4rem .9rem; font-weight: 700; }
+.cb-chip:hover { background: var(--cb-beige); }
+.cb-result { border: 1px solid var(--cb-beige); border-radius: 12px; padding: .8rem; background: var(--cb-bg); }
+
+@media print { .cb-chat-launcher, .cb-chat-panel, .cb-chat-bubble, .cb-topbar { display: none !important; } }
+
+/* Compact top menu: all links fit in one row on laptops and larger */
+.cb-nav .nav-link { padding: .5rem .55rem; font-size: .95rem; white-space: nowrap; }
+@media (max-width: 1399px) {
+  .cb-nav .nav-link { padding: .5rem .4rem; font-size: .9rem; }
+}
+
+/* Small screens: the drop-down opens as a compact two-column grid */
+@media (max-width: 1199px) {
+  .cb-nav .navbar-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 .5rem; padding-top: .5rem; }
+  .cb-nav .nav-link { padding: .35rem .5rem; font-size: .95rem; }
+}
