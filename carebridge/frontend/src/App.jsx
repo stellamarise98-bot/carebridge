@@ -9,6 +9,8 @@ import PreparednessDetail from "./pages/PreparednessDetail.jsx";
 import Shop from "./pages/Shop.jsx";
 import ProductDetail from "./pages/ProductDetail.jsx";
 import Cart from "./pages/Cart.jsx";
+import Checkout from "./pages/Checkout.jsx";
+import OrderStatus from "./pages/OrderStatus.jsx";
 import ArticleList from "./pages/ArticleList.jsx";
 import ArticleDetail from "./pages/ArticleDetail.jsx";
 import ParentBaby from "./pages/ParentBaby.jsx";
@@ -35,6 +37,8 @@ export default function App() {
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:slug" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order/:ref" element={<OrderStatus />} />
         <Route path="/parent-baby" element={<ParentBaby />} />
         <Route path="/parent-baby/immunisation" element={<ImmunisationTracker />} />
         <Route path="/inclusive-care" element={

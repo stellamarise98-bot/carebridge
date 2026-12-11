@@ -40,8 +40,8 @@ export default function Cart() {
         </table>
       </div>
       <p className="fs-4 fw-bold">Total: KES {total.toLocaleString()}</p>
-      <p className="small text-muted">Prices and stock are confirmed again at checkout.</p>
-      <button className="btn btn-cb" disabled>Checkout (coming in the next step)</button>
+      <p className="small text-muted">Prices and stock are confirmed again when you check out.</p>
+      <Link to="/checkout" className="btn btn-cb">Proceed to checkout</Link>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /* Product and card images: same shape, no stretching */
 .cb-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.cb-hero-img { max-width: 100%; height: auto; border-radius: 24px; }
+/* Homepage photo: fills its column, never taller than 440px, cropped neatly */
+.cb-hero-img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 24px; }
 .cb-table th { background: var(--cb-beige); }
 .cb-table td, .cb-table th { vertical-align: middle; }
 @media print { .cb-card img { break-inside: avoid; } }

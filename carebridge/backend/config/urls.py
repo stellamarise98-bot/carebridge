@@ -13,7 +13,8 @@ urlpatterns = [
     path("api/", include("care_content.urls")),
     path("api/", include("signconnect.urls")),
     path("api/", include("knowledge_base.urls")),
-
+    path("api/", include("orders.urls")),
+    path("api/", include("payments.urls")),
 ]
 
 if settings.DEBUG:

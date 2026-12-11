@@ -3,6 +3,12 @@ import QuickCard from "../components/QuickCard.jsx";
 import { getFeaturedGuides, getProducts } from "../services/api.js";
 import { useFetch } from "../hooks.js";
 
+// Your homepage photo lives in the frontend/public folder.
+// If you rename or replace the photo, change the file name here.
+const HERO_IMAGE = "/image.png";
+// Describe what is in your photo (this is read aloud to people who use a screen reader).
+const HERO_ALT = "CareBridge: care and support for families and communities";
+
 export default function Home() {
   const guidesState = useFetch(getFeaturedGuides);
   const shopState = useFetch(() => getProducts("?ordering=-created_at"));
@@ -26,10 +32,8 @@ export default function Home() {
               </div>
             </div>
             <div className="col-lg-6">
-              {/* To use your own photo: save it as public/images/hero.jpg, change the src below,
-                  and write a short description of the photo in alt. */}
-              <img src="/images/hero.svg" className="cb-hero-img"
-                   alt="Illustration of a bridge joining two people around a heart with a first-aid cross" />
+              <img src={HERO_IMAGE} className="cb-hero-img" alt={HERO_ALT}
+                   onError={(e) => { e.currentTarget.style.display = "none"; }} />
             </div>
           </div>
         </div>
@@ -41,7 +45,6 @@ export default function Home() {
           <QuickCard to="/first-aid" title="First Aid" text="Short, step-by-step guides." />
           <QuickCard to="/preparedness" title="Preparedness" text="Be ready for floods, fires and outages." tone="blue" />
           <QuickCard to="/inclusive-care" title="Inclusive Care" text="Respectful support for people with disabilities." tone="sage" />
-
           <QuickCard to="/parent-baby" title="Parent & Baby" text="Newborn care and an immunisation tracker." tone="blue" />
           <QuickCard to="/signconnect" title="SignConnect" text="Healthcare signs in Kenyan Sign Language." tone="sage" />
         </div>

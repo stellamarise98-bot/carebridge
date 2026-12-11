@@ -20,6 +20,8 @@ INSTALLED_APPS = [
     "contact",
     "care_content",
     "signconnect",
+    "orders",
+    "payments",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -65,3 +67,14 @@ REST_FRAMEWORK = {
 # Uploaded files (product images)
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# ---- M-Pesa (Daraja). Values come from .env, never from the code.
+MPESA_ENV = os.getenv("MPESA_ENV", "sandbox")                       # sandbox or production
+MPESA_CONSUMER_KEY = os.getenv("MPESA_CONSUMER_KEY", "")
+MPESA_CONSUMER_SECRET = os.getenv("MPESA_CONSUMER_SECRET", "")
+MPESA_SHORTCODE = os.getenv("MPESA_SHORTCODE", "")
+MPESA_PASSKEY = os.getenv("MPESA_PASSKEY", "")
+MPESA_TRANSACTION_TYPE = os.getenv("MPESA_TRANSACTION_TYPE", "CustomerPayBillOnline")  # CustomerBuyGoodsOnline for a Till
+MPESA_PARTY_B = os.getenv("MPESA_PARTY_B", "")                       # leave empty unless Safaricom tells you otherwise
+MPESA_CALLBACK_BASE_URL = os.getenv("MPESA_CALLBACK_BASE_URL", "")  # public https address of this backend (ngrok while testing)
+MPESA_CALLBACK_TOKEN = os.getenv("MPESA_CALLBACK_TOKEN", "")        # long random secret
